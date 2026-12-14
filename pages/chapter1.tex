@@ -1,12 +1,12 @@
-
-\section{研究现状}
-
-\subsection{Beamer主题分类}
-
-\begin{frame}
-    \begin{itemize}
-        \item 有一些 \LaTeX{} 自带的
-        \item 本模板由作者「拼接」而成，哈哈
-    \end{itemize}
+\section{模板概览}
+\begin{frame}{如何组织一份学术报告}
+    \begin{enumerate}
+        \item 在 \texttt{slide.tex} 中填写题目、作者、单位和日期。
+        \item 在 \texttt{pages/} 中按章节组织内容，每页围绕一个问题展开。
+        \item 将图片、代码和文献分别放在 \texttt{images/}、\texttt{codes/} 和 \texttt{ref/}。
+    \end{enumerate}
+    \medskip
+    \begin{block}{编译与预览}
+        在项目根目录运行 \texttt{latexmk}，打开 \texttt{build/slide.pdf} 查看结果。
+    \end{block}
 \end{frame}
-

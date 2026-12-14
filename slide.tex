@@ -1,33 +1,21 @@
-\documentclass[aspectratio=1610]{beamer}
+\documentclass[aspectratio=1610]{beamer} % 16:9 改为 169
+\usepackage[ContentMuticols=false,ThemeColor=whucyan,IconColor=light]{WHU-Beamer}
 
-\author{阿日哥}
-\title{大规模公交轨迹数据预测}
-\subtitle{毕业设计答辩}
+\title[武汉大学学术汇报模板]{武汉大学学术汇报模板}
+\subtitle{使用 Beamer 排版公式、图表与参考文献}
+\author{张三}
 \institute{武汉大学计算机学院}
-\date{2022年05月01日}
+\date{\today}
 
-\usepackage{caption}
-\usepackage{subcaption}
-\usepackage [
-    ContentMuticols=false, % 目录是否分栏
-    AspectRatio=1610, % 页面比例
-    ThemeColor=whusakura, % 模板颜色 支持 whucyan | whusakura | thupuple | scured | scublue | scugreen | scuyellow .
-    IconColor=light
-] {WHU-Beamer}
-
-% defs
-\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
-\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\newcommand{\cmd}[1]{\texttt{\color{WHUAccent}\textbackslash#1}}
+\newcommand{\env}[1]{\texttt{\color{WHUAccent}#1}}
 
 \begin{document}
-\kaishu
 \maketitle
 \begin{frame}{目录}
-    \transfade % 淡入淡出
     \inserttableofcontent
 \end{frame}
 
-% 内容主体
 \include{pages/chapter1}
 \include{pages/chapter2}
 \include{pages/chapter3}

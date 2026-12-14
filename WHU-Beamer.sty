@@ -1,67 +1,34 @@
-%========== 元信息定义 ==========%
+% 武汉大学学术汇报主题
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{WHU-Beamer}[2022/04/26 Wuhan University Beamer Theme]
+\ProvidesPackage{WHU-Beamer}[2026/12/14 Wuhan University Beamer Theme]
 
-%========== 预定义部分 ==========%
-\RequirePackage{ctex} % 中文支持
-\RequirePackage{hyperref}
-\RequirePackage[T1]{fontenc}
-
-% other packages
-\RequirePackage{latexsym}
-\RequirePackage{amsmath,amsfonts,amssymb} % 数学公式
-\RequirePackage{xcolor} % 代码着色
+% 与 whu-thesis 的 font=termes, math-font=termes, cjk-font=fandol 对齐。
+% Beamer 默认会替换部分数学字母，保留 unicode-math 的字体选择。
+\usefonttheme{serif}
+\usefonttheme{professionalfonts}
+\PassOptionsToPackage{no-math}{fontspec}
+\RequirePackage[fontset=fandol]{ctex}
+\RequirePackage[bold-style=ISO]{unicode-math}
+\setmainfont{texgyretermes}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmathfont{texgyretermes-math.otf}
 
 \RequirePackage{algorithm,algorithmic}
-\RequirePackage{multicol,multirow} 
-\RequirePackage{booktabs} 
-\RequirePackage{calligra} 
-\RequirePackage{graphicx} % 图片支持
-\RequirePackage{pstricks} 
-\RequirePackage{listings} % 代码包
-\RequirePackage{stackengine}
-\RequirePackage{tikz} % tikz: 绘制图像.
-\RequirePackage{tcolorbox} % tcolorbox: 绘制彩色文本框.
-\RequirePackage{caption} % 图片插入标题
-\RequirePackage{subcaption} % 子图片插入标题
-\RequirePackage[backend=biber,style=numeric-comp,sorting=none]{biblatex} % 参考文献
-
-\RequirePackage{cncolours} % 绘制樱花的color包
-
-% 添加引用路径
-\addbibresource{./ref/ref.bib}
-
-% 设置图片的标题字体
-\captionsetup{font=scriptsize,labelfont=scriptsize}
-
-% tcolorbox使用对应的库
-\tcbuselibrary{theorems, skins, breakable, xparse, listings}
+\RequirePackage{multicol,multirow,booktabs}
+\RequirePackage{listings,graphicx,tikz}
+\RequirePackage{tcolorbox}
+\RequirePackage{caption,subcaption}
+\RequirePackage[backend=biber,style=numeric-comp,sorting=none]{biblatex}
+\RequirePackage{cncolours}
+\addbibresource{ref/ref.bib}
+\captionsetup{font=footnotesize,labelfont=bf}
+\tcbuselibrary{theorems,skins,breakable,listings}
 \tcbset{listing engine=listings}
-
-% tikz引入shapes calc
-\usetikzlibrary{shapes, calc}
-
-
-
-% 定义执行命令. 修改自 sjtubeamer.
-\def\EqualOptionsBeamer{%
-  \relax\fi\ifEqualOptionsBeamer%
-}
-\def\ifEqualOptionsBeamer#1#2{%
-% #1: Option - Key.
-% #2: Option - Value.
-  \newif\ifoption@tmp%
-  \edef\optionkey@tmp{%
-    \csname beamer@whu@#1\endcsname%
-  }%
-  \edef\optionvalue@tmp{#2}%
-  \ifx\optionkey@tmp\optionvalue@tmp\option@tmptrue%
-  \else\option@tmpfalse\fi%
-  \ifoption@tmp%
-}
+\usetikzlibrary{shapes,calc}
 
 % 改变引用字体大小
-\renewcommand*{\bibfont}{\scriptsize}
+\renewcommand*{\bibfont}{\footnotesize}
 
 % 重写上标引用命令。请勿随意改动括号缩进。
 \DeclareCiteCommand{\supercite}[\mkbibsuperscript]
@@ -76,472 +43,26 @@
   {}
   {\usebibmacro{cite:dump}\bibclosebracket}
 
-% 代码块颜色
-\definecolor{deepblue}{rgb}{0,0,0.5}
-\definecolor{deepred}{rgb}{0.6,0,0}
-\definecolor{deepgreen}{rgb}{0,0.5,0}
-\definecolor{halfgray}{gray}{0.55}
 
-% 注: 常用的颜色模式有 RGB 与 CMYK, 对应 LaTeX 中 rgb(0-1小数制, x/255), RGB(原始数值), cmyk(0-1小数制, x/100).
-% 以下定义一些颜色及其渐变色，包含来自各学校的颜色定义
-% ----------------
+\definecolor{whucyan}{HTML}{00665F}
 
-% COLOR:: 武大青色 - whucyan
-\definecolor{whucyan}{cmyk}{0.5,0,0.15,0}
-\colorlet{whucyan10}   {whucyan!10!white}
-\colorlet{whucyan20}   {whucyan!20!white}
-\colorlet{whucyan30}   {whucyan!30!white}
-\colorlet{whucyan40}   {whucyan!40!white}
-\colorlet{whucyan50}   {whucyan!50!white}
-\colorlet{whucyan60}   {whucyan!60!white}
-\colorlet{whucyan70}   {whucyan!70!white}
-\colorlet{whucyan80}   {whucyan!80!white}
-\colorlet{whucyan90}   {whucyan!90!white}
+\definecolor{whusakura}{HTML}{A3345A}
 
-% COLOR:: 武大樱花粉 - whusakura 
-\definecolor{whusakura}{RGB}{255, 86, 119}
-\colorlet{whusakura10}   {whusakura!10!white}
-\colorlet{whusakura20}   {whusakura!20!white}
-\colorlet{whusakura30}   {whusakura!30!white}
-\colorlet{whusakura40}   {whusakura!40!white}
-\colorlet{whusakura50}   {whusakura!50!white}
-\colorlet{whusakura60}   {whusakura!60!white}
-\colorlet{whusakura70}   {whusakura!70!white}
-\colorlet{whusakura80}   {whusakura!80!white}
-\colorlet{whusakura90}   {whusakura!90!white}
+\xdefinecolor{thupurple}{rgb}{0.455,0.204,0.506}
 
-% COLOR:: 清华紫色 - thupurple
-\xdefinecolor{thupurple}{rgb}{0.455,0.204,0.506} 
-\colorlet{thupurple10}   {thupurple!10!white}
-\colorlet{thupurple20}   {thupurple!20!white}
-\colorlet{thupurple30}   {thupurple!30!white}
-\colorlet{thupurple40}   {thupurple!40!white}
-\colorlet{thupurple50}   {thupurple!50!white}
-\colorlet{thupurple60}   {thupurple!60!white}
-\colorlet{thupurple70}   {thupurple!70!white}
-\colorlet{thupurple80}   {thupurple!80!white}
-\colorlet{thupurple90}   {thupurple!90!white}
-
-% COLOR:: 川大锦绣红 - scured    - CMYK(12,92,95,20).
 \definecolor{scured}   {cmyk}{0.12,0.92,0.95,0.20}
-\colorlet{scured10}   {scured!10!white}
-\colorlet{scured20}   {scured!20!white}
-\colorlet{scured30}   {scured!30!white}
-\colorlet{scured40}   {scured!40!white}
-\colorlet{scured50}   {scured!50!white}
-\colorlet{scured60}   {scured!60!white}
-\colorlet{scured70}   {scured!70!white}
-\colorlet{scured80}   {scured!80!white}
-\colorlet{scured90}   {scured!90!white}
 
-% COLOR:: 川大优雅灰 - scugrey   - CMYK(47,37,37,20).
 \definecolor{scugrey}  {cmyk}{0.47,0.37,0.37,0.00}
-\colorlet{scugrey10}  {scugrey!10!white}
-\colorlet{scugrey20}  {scugrey!20!white}
-\colorlet{scugrey30}  {scugrey!30!white}
-\colorlet{scugrey40}  {scugrey!40!white}
-\colorlet{scugrey50}  {scugrey!50!white}
-\colorlet{scugrey60}  {scugrey!60!white}
-\colorlet{scugrey70}  {scugrey!70!white}
-\colorlet{scugrey80}  {scugrey!80!white}
-\colorlet{scugrey90}  {scugrey!90!white}
 
-% COLOR:: 川大宝石蓝 - scublue   - CMYK(100,60,0,15).
 \definecolor{scublue}  {cmyk}{1.00,0.60,0.00,0.15}
-\colorlet{scublue10}  {scublue!10!white}
-\colorlet{scublue20}  {scublue!20!white}
-\colorlet{scublue30}  {scublue!30!white}
-\colorlet{scublue40}  {scublue!40!white}
-\colorlet{scublue50}  {scublue!50!white}
-\colorlet{scublue60}  {scublue!60!white}
-\colorlet{scublue70}  {scublue!70!white}
-\colorlet{scublue80}  {scublue!80!white}
-\colorlet{scublue90}  {scublue!90!white}
 
-% COLOR:: 川大荷叶绿 - scugreen  - CMYK(100,0,90,15).
 \definecolor{scugreen} {cmyk}{1.00,0.00,0.90,0.15}
-\colorlet{scugreen10} {scugreen!10!white}
-\colorlet{scugreen20} {scugreen!20!white}
-\colorlet{scugreen30} {scugreen!30!white}
-\colorlet{scugreen40} {scugreen!40!white}
-\colorlet{scugreen50} {scugreen!50!white}
-\colorlet{scugreen60} {scugreen!60!white}
-\colorlet{scugreen70} {scugreen!70!white}
-\colorlet{scugreen80} {scugreen!80!white}
-\colorlet{scugreen90} {scugreen!90!white}
 
-% COLOR:: 川大银杏黄 - scuyellow - CMYK(0,40,100,15).
 \definecolor{scuyellow}{cmyk}{0.00,0.40,1.00,0.15}
-\colorlet{scuyellow10}{scuyellow!10!white}
-\colorlet{scuyellow20}{scuyellow!20!white}
-\colorlet{scuyellow30}{scuyellow!30!white}
-\colorlet{scuyellow40}{scuyellow!40!white}
-\colorlet{scuyellow50}{scuyellow!50!white}
-\colorlet{scuyellow60}{scuyellow!60!white}
-\colorlet{scuyellow70}{scuyellow!70!white}
-\colorlet{scuyellow80}{scuyellow!80!white}
-\colorlet{scuyellow90}{scuyellow!90!white}
-% ----------------
 
-% 设置页面间距
-% \setbeamersize {
-%   text margin left=1.5cm,
-%   text margin right=1.5cm
-% }
-
-% 用于判断是否目录分栏
-\newif\ifbeamer@whu@contentmuticols
-
-% KEY:: BlockDisplay.
-% VALUE:: colorful | followtheme | allgrey.
-\DeclareOptionBeamer{BlockDisplay}{\def\beamer@whu@BlockDisplay{#1}}
-% KEY:: LanguageMode.
-% VALUE:: cn | en.
-\DeclareOptionBeamer{LanguageMode}{\def\beamer@whu@LanguageMode{#1}}
-% KEY:: ColorDisplay.
-% VALUE:: JXred | BSblue.
-\DeclareOptionBeamer{ColorDisplay}{\def\beamer@whu@ColorDisplay{#1}}
-% KEY:: AspectRatio [PASSTO:: beamercolorthemescu.sty].
-% VALUE:: 1610 | 169.
-% 注：1610表示16:10的比例；169表示16:9的比例。
-\DeclareOptionBeamer{AspectRatio}{\def\beamer@whu@AspectRatio{#1}}
-% KEY:: IconColor.
-% VALUE:: light | dark.
-% 注：浅色或深色校徽。
-\DeclareOptionBeamer{IconColor}{\def\beamer@whu@IconColor{#1}}
-% KEY:: ThemeColor.
-% VALUE:: whucyan | whusakura | thupuple | scured | scublue | scugreen | scuyellow.
-% 注：指定主题颜色。
-\DeclareOptionBeamer{ThemeColor}{\colorlet{ThemeColor}{#1}}
-
-
-% 展开后面的内容
-\DeclareOptionBeamer{ContentMuticols}{\csname beamer@whu@contentmuticols#1\endcsname}
-
-\ExecuteOptionsBeamer{%
-  AspectRatio=1610,
-  BlockDisplay=colorful,%
-  ContentMuticols=true,%
-  ColorDisplay=JXred,%
-  LanguageMode=cn,%
-  IconColor=light,%
-  ThemeColor=whucyan
-}
-
-\ProcessOptionsBeamer
-
-\colorlet{ThemeColor10}{ThemeColor!10!black}
-\colorlet{ThemeColor20}{ThemeColor!20!black}
-\colorlet{ThemeColor30}{ThemeColor!30!black}
-\colorlet{ThemeColor40}{ThemeColor!40!black}
-\colorlet{ThemeColor50}{ThemeColor!50!black}
-\colorlet{ThemeColor60}{ThemeColor!60!black}
-\colorlet{ThemeColor70}{ThemeColor!70!black}
-\colorlet{ThemeColor80}{ThemeColor!80!black}
-\colorlet{ThemeColor90}{ThemeColor!90!black}
-
-\mode<presentation>
-
-% \newif\ifbeamer@secheader
-% \beamer@secheaderfalse
-
-%\DeclareOptionBeamer{secheader}{\beamer@secheadertrue}
-
-
-% ----------------
-% Background Layout
-% ----------------
-% 设置了主题背景选项 "background=true" & "background=false".
-% 设置了页眉logo.
-% ----------------
-
-\if\EqualOptionsBeamer{AspectRatio}{1610}%
-  \def\beamer@whu@bg{./images/background_1610.png}
-  \def\beamer@whu@bg@cover{./images/background_cover_1610.png}
-  %\PackageWarningNoLine{beamerthemescu}{ratio set to 1610}
-  \typeout{ratio set to 16:10.}
-\else\if\EqualOptionsBeamer{AspectRatio}{169}%
-  \def\beamer@whu@bg{./images/background_169.png}
-  \def\beamer@whu@bg@cover{./images/background_cover_169.png}
-  \typeout{ratio set to 16:9.}
-\fi\fi
-
-\if\EqualOptionsBeamer{IconColor}{light}%
-  \def\beamer@whu@icon{./images/light.pdf}
-\else\if\EqualOptionsBeamer{IconColor}{dark}%
-  \def\beamer@whu@icon{./images/dark.pdf}
-\fi\fi
-
-% 设置 "background.png" 为图片 "bg".
-\pgfdeclareimage[width=\paperwidth]%
-  {bg}{\beamer@whu@bg}
-% 设置图片 "bg" 为背景图片.
-\usebackgroundtemplate{\pgfuseimage{bg}}
-% 设置 "background_cover.png" 为图片 "bgofsubsectoc".
-\pgfdeclareimage[width=\paperwidth]%
-  {bgofsubsectoc}{\beamer@whu@bg@cover}
-% 设置 "background_cover.png" 为图片 "bgoftitle".
-\pgfdeclareimage[width=\paperwidth]%
-  {bgoftitle}{\beamer@whu@bg@cover}
-
-
-% 设置 "whulogo.png" 为图片 "logo".
-% \pgfdeclareimage[width=6.25em]%
-%   {lg}{./images/whulogo_light.png}
-
-
-% ----------------
-
-% 设置定理环境
-\def\themytheorem{\thesection.\arabic{mytheorem}}
-\newcounter{TheoremCounter}[section] 
-\newcounter{DefinitionCounter}[section] 
-\newcounter{CorollaryCounter}[section] 
-\newcounter{ExampleCounter}[section] 
-
-\definecolor{thorem-yellow}{cmyk}{0,0.2,0.7,0,1.00}
-\definecolor{thorem-blue}{cmyk}{0.80, 0.13, 0.14, 0.04, 1.00}
-\definecolor{thorem-green}{cmyk}{0.4,0,0.4,0,1.00}
-
-% 设置定理块样式
-\tcbset{
-  defstyle/.style={fonttitle=\bfseries\upshape, colback=thorem-yellow!5,colframe=thorem-yellow!80!black},
-  theostyle/.style={fonttitle=\bfseries\upshape, colback=thorem-blue!5,colframe=thorem-blue!80!black},
-  corstyle/.style={fonttitle=\bfseries\upshape, colback=thorem-green!5,colframe=thorem-green!80!black},
-}
-
-\newtcbtheorem[number within=section]{defn}{定义}{defstyle}{defn}
-\newtcbtheorem[number within=section]{theo}{定理}{theostyle}{theo}
-\newtcbtheorem[number within=section]{coro}{推论}{corstyle}{cor}
-\newtcbtheorem[number within=section]{exm}{例}{corstyle}{eg}
-
-% 注：定理环境在使用时需要两个必须参数 二者可以为空{} 
-% 第一个参数是定理块的名称 第二个参数用于引用
-% ref：https://tex.stackexchange.com/questions/628664/tcolorbox-theorem-environment-doesnt-show-first-character
-% ----------------
-
-
-% 设置代码高亮
-% ref: https://en.wikibooks.org/wiki/LaTeX/Source_Code_Listings
-\lstdefinestyle{customc}{
-  belowcaptionskip=1\baselineskip,
-  breaklines=true,
-  frame=L,
-  xleftmargin=\parindent,
-  language=C,
-  showstringspaces=false,
-  basicstyle=\footnotesize\ttfamily,
-  keywordstyle=\bfseries\color{green!40!black},
-  commentstyle=\itshape\color{red!50!green!50!blue!50},
-  identifierstyle=\color{blue},
-  stringstyle=\color{orange},
-}
-
-
-\lstdefinestyle{customasm}{
-  belowcaptionskip=1\baselineskip,
-  frame=L,
-  xleftmargin=\parindent,
-  language=[x86masm]Assembler,
-  basicstyle=\footnotesize\ttfamily,
-  commentstyle=\itshape\color{purple!40!black},
-}
-
-\lstset{escapechar=@,style=customc,numbers=left,numberstyle=\tiny}
-
-\newcommand{\includecode}[2][c]{\lstinputlisting[caption=#2, escapechar=, style=custom#1]{#2}<!---->}
-% ----------------
-
-% 定义目录输入命令。可以选择将目录分栏显示。
-\def\inserttableofcontent{
-  \ifbeamer@whu@contentmuticols%
-    \begin{multicols}{2}
-      \tableofcontents[]%
-    \end{multicols}
-  \else
-    \tableofcontents[]
-  \fi
-}
-
-% 添加封面及目录
-\AtBeginDocument{%
-  \begingroup%
-    \kaishu
-    \setbeamertemplate{background}{\pgfuseimage{bgoftitle}}%
-  \endgroup%
-}
-
-% 小节前加目录.
-\AtBeginSection[]{
-  \begingroup%
-    \setbeamertemplate{background}{\pgfuseimage{bgofsubsectoc}}%
-    \begin{frame}
-      \tableofcontents[sections=\value{section}]
-    \end{frame}
-  \endgroup%
-}
-
-% \AtBeginSubsection[]{%
-%   \begingroup%
-%     \setbeamertemplate{background}{\pgfuseimage{bg}}%
-%     \begin{frame}{目录}
-%       \inserttableofcontent
-%     \end{frame}
-%   \endgroup%
-% }
-
-\useoutertheme[footline=authorinstitute,subsection=false]{miniframes}
-
-\makeatletter % [add curpage/total page at the bottom](http://tex.stackexchange.com/questions/100838/beamer-dresden-theme-miniframes-appeareance-and-frame-number-insertion)
-\newcommand{\frameofframes}{/}
-\newcommand{\setframeofframes}[1]{\renewcommand{\frameofframes}{#1}}
-
-
-\makeatother
-
-% ref：https://tex.stackexchange.com/questions/330817/beamer-template-customization-logo-headline-and-footline?newreg=c99281e2d52846a1abddc869f1cdc120
-
-% footline
-\makeatletter
-\setbeamertemplate{footline}{%
-  \leavevmode%
-  \hbox{\begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm]{author in head/foot}%
-    \usebeamerfont{author in head/foot}\insertshortdate \hfill \insertshortauthor
-  \end{beamercolorbox}%
-  \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm plus1fil]{title in head/foot}%
-    % \usebeamerfont{title in head/foot}\insertshorttitle \hfill \insertframenumber \,/\, \inserttotalframenumber%
-    \usebeamerfont{title in head/foot}
-    \insertshorttitle\hfill
-    \vbox{\hbox{\insertslidenavigationsymbol\insertframenavigationsymbol\insertsectionnavigationsymbol\insertsubsectionnavigationsymbol\insertbackfindforwardnavigationsymbol\hskip-2ex}\vskip-.6ex}
-  \end{beamercolorbox}}%
-  \vskip0pt%
-}
-\makeatother
-
-% Headline
-\makeatletter
-\setbeamertemplate{headline}{%
-  \leavevmode%
-  \@tempdimb=1.25ex%
-  \ifnum\beamer@subsectionmax<\beamer@sectionmax%
-    \multiply\@tempdimb by\beamer@sectionmax%
-  \else%
-    \multiply\@tempdimb by\beamer@subsectionmax%
-  \fi%
-  \ifdim\@tempdimb>0pt%
-    \advance\@tempdimb by 1.825ex%
-    \begin{beamercolorbox}[wd=.5\paperwidth,ht=\@tempdimb]{section in head/foot}%
-      \vspace*{1mm}\hspace*{-2mm}%
-      \insertsectionnavigationhorizontal{.5\paperwidth}{}{\hskip0pt plus1filll}
-    \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.5\paperwidth,ht=\@tempdimb]{subsection in head/foot}%
-      % \vbox to\@tempdimb{
-      %   \vfil
-      %   \insertsubsectionnavigation
-      %   {.5\paperwidth}
-      %   \vfil
-      % }%
-      \vbox to\@tempdimb{
-        \vfill
-        \insertsubsectionnavigationhorizontal{.4\paperwidth}{}{\hskip0pt plus1filll}
-        \vfill
-      }%
-    \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=0\paperwidth,ht=\@tempdimb]{subsection in head/foot}%
-      \vspace*{1.3ex}\hspace*{-1.65cm}
-      \includegraphics[height=.7\@tempdimb]{\beamer@whu@icon}
-    \end{beamercolorbox}%    
-  \fi%
-}
-\makeatother
-
-% 设置箭头样式
-% ref：https://tex.stackexchange.com/questions/398326/custom-horizontal-navigation-bar-for-beamer
-\setbeamertemplate{section in head/foot}{%
-    \if\insertsectionheadnumber1
-        \tikz\node[draw=ThemeColor,fill=ThemeColor,shape=signal,very thick,text=white]{\insertsectionhead\hskip.3cm};
-    \else
-        \tikz\node[draw=ThemeColor,fill=ThemeColor,shape=signal,signal from=west, signal to=east,very thick,text=white]     {\insertsectionhead\hskip.3cm};
-  \fi
-}
-
-\setbeamertemplate{section in head/foot shaded}{%
-    \if\insertsectionheadnumber1
-        \tikz\node[draw=ThemeColor,fill=white,shape=signal,very thick,text=ThemeColor]{\insertsectionhead\hskip.3cm};
-    \else
-        \tikz\node[draw=ThemeColor,fill=white,shape=signal,signal from=west, signal to=east,very thick,text=ThemeColor]     {\insertsectionhead\hskip.3cm};
-  \fi
-}
-
-%--------------
-\useinnertheme{circles}
-
-%\useoutertheme{default}
-%\useinnertheme[shadow=true]{rounded}
-
-
-
-% 设置一下相关字体大小
-\setbeamerfont{footnote}{size=\tiny}
-\setbeamerfont{author}{size=\large}
-\setbeamerfont{institute}{size=\footnotesize}
-\setbeamerfont{date}{size=\footnotesize}
-\setbeamerfont{frametitle}{size=\small}
-\setbeamerfont{section in toc}{size=\large}
-\setbeamerfont{subsection in toc}{size=\small}
-
-% 设置各种元素的颜色
-\setbeamercolor{footline}{bg=ThemeColor}
-\setbeamercolor{frametitle}{bg=ThemeColor,fg=white}
-\setbeamercolor{title}{bg=ThemeColor, fg=white}
-\setbeamercolor{subsection in toc}{fg=ThemeColor50}
-\setbeamercolor{navigation symbols dimmed}{fg=white} % 修改导航按钮箭头颜色
-\setbeamercolor{navigation symbols}{bg=white,fg=white}
-\setbeamercolor{bibliography item}{fg=ThemeColor50}
-\setbeamercolor{bibliography entry author}{fg=scugrey}
-\setbeamercolor{bibliography entry title}{fg=ThemeColor80} 
-\setbeamercolor{bibliography entry location}{fg=scugrey} 
-\setbeamercolor{bibliography entry note}{fg=scugrey}  
-
-
-
-% 将引用参考文献的图片改为数字
-\setbeamertemplate{bibliography item}[text]
-\setbeamertemplate{caption}[numbered]
-
-% 小节目录样式 %
-
-% \defbeamertemplate{subsection in toc}{bullets}{%
-%   \leavevmode
-%   \leftskip=1.5em
-%   \parbox[t]{1em}{\textbullet\hfill}%
-%   \parbox[t]{\dimexpr\textwidth\relax}{\inserttocsubsection}
-%   \par
-% }
-%\setbeamertemplate{subsection in toc}[bullets]
-
-
-% 修改frame title的样式
-\setbeamertemplate{frametitle}{%
-  \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=.5ex]{}%{frametitle}
-    \textcolor{ThemeColor50}{\rule[-.3ex]{.35em}{2.25ex}\enspace}%
-    \usebeamerfont{frametitle}\usebeamercolor[bg]{frametitle}%
-    \insertframetitle%
-  \end{beamercolorbox}%
-}
-
-\setbeamertemplate{subsection in toc}{
-  \leavevmode
-  \leftskip=3.2em
-  \rlap{
-    \hskip-2em
-    \inserttocsectionnumber.
-    \inserttocsubsectionnumber
-  }
-  \inserttocsubsection\par
-}
-%-----------------------
-
+\@for\whu@color:=whucyan,whusakura,thupurple,scured,scugrey,scublue,scugreen,scuyellow\do{%
+  \@for\whu@percent:=10,20,30,40,50,60,70,80,90\do{%
+    \colorlet{\whu@color\whu@percent}{\whu@color!\whu@percent!white}}}
 
 % 樱花进度条
 % Thanks to @T0nyX1ang
@@ -587,75 +108,206 @@
     }
 }
 
-\providecommand{\drawprogressbarh}[7]{
-    % draw a horizontal progressbar
-    % required parameter(s): #1 the color of progressbar
-    %                        #2 length of paper height (factor = 0.85/0.75)
-    %                        #3 total pages
-    %                        #4 start page of current section
-    %                        #5 end page of current section
-    %                        #6 current page
-    %                        #7 sakura type
+% 主题选项。画布比例由文档类控制，兼容旧版 AspectRatio 参数。
+\newif\ifbeamer@whu@contentmuticols
+\DeclareOptionBeamer{ContentMuticols}{\csname beamer@whu@contentmuticols#1\endcsname}
+\DeclareOptionBeamer{ThemeColor}{\colorlet{ThemeColor}{#1}}
+\DeclareOptionBeamer{IconColor}{\def\whu@icon{#1}}
+\DeclareOptionBeamer{AspectRatio}{\def\whu@requestedratio{#1}}
+\DeclareOptionBeamer{BlockDisplay}{\def\beamer@whu@BlockDisplay{#1}}
+\DeclareOptionBeamer{LanguageMode}{\def\beamer@whu@LanguageMode{#1}}
+\DeclareOptionBeamer{ColorDisplay}{\def\beamer@whu@ColorDisplay{#1}}
+\ExecuteOptionsBeamer{ContentMuticols=false,ThemeColor=whucyan,IconColor=light}
+\ProcessOptionsBeamer
+\@for\whu@percent:=10,20,30,40,50,60,70,80,90\do{%
+  \colorlet{ThemeColor\whu@percent}{ThemeColor!\whu@percent!black}}
+\definecolor{WHUInk}{HTML}{192B36}
+\definecolor{WHUMuted}{HTML}{485D68}
+\colorlet{WHUAccent}{ThemeColor!86!black}
+\colorlet{WHURule}{ThemeColor!24!white}
+\colorlet{WHUPale}{ThemeColor!5!white}
 
-    \draw[line width=0.2pt, color=#1] (0, 0) -- (.85#2, 0);
-    \draw[line width=0.8pt, color=#1] (0.05 * #2 + 0.75 / #3 * #2 * #4 - 0.375 / #3 * #2, 0) -- (0.05 * #2 + 0.75 / #3 * #2 * #5 - 0.375 / #3 * #2, 0); % extinguish current section by line width
-    \begin{scope}[xshift=0.05 * #2 + 0.75 / #3 * #2 * #6 - 0.375 / #3 * #2, scale=.05]
-        \drawflower{5}{#7}
-    \end{scope}
-}
+% 封面与章节页使用校园剪影，正文留白给图表和公式。
+\ifdim\paperheight<.6\paperwidth
+  \def\whu@ratio{169}
+\else
+  \def\whu@ratio{1610}
+\fi
+\ifdefined\whu@requestedratio
+  \ifx\whu@requestedratio\whu@ratio\else
+    \PackageWarning{WHU-Beamer}{AspectRatio ignored. Set aspectratio on the beamer class}
+  \fi
+\fi
+\pgfdeclareimage[width=\paperwidth,height=\paperheight]{whu-cover}{images/background_cover_\whu@ratio.png}
+\setbeamertemplate{background}{%
+  \ifbeamer@plainframe\pgfuseimage{whu-cover}\fi}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{frametitle continuation}{%
+  \ifnum\insertcontinuationcount>1\relax\space(\insertcontinuationcount)\fi}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{itemize item}{\raisebox{.18ex}{\small\textbullet}}
+\setbeamertemplate{itemize subitem}{\textendash}
+% 两级目录共享固定的编号栏，文字换行后对齐到标题起点。
+\newlength{\whu@tocindent}
+\setlength{\whu@tocindent}{10mm}
+\setbeamertemplate{section in toc}{%
+  \vskip 3mm
+  \hangindent=\whu@tocindent
+  \noindent\makebox[\whu@tocindent][l]{\inserttocsectionnumber}%
+  \strut\inserttocsection\par}
+\setbeamertemplate{subsection in toc}{%
+  \vskip 1mm
+  \leftskip=\whu@tocindent
+  \hangindent=\whu@tocindent
+  \noindent\makebox[\whu@tocindent][l]{%
+    \inserttocsectionnumber.\inserttocsubsectionnumber}%
+  \strut\inserttocsubsection\par}
+\setbeamercolor{normal text}{fg=WHUInk,bg=white}
+\setbeamerfont{normal text}{family=\rmfamily}
+\setbeamercolor{structure}{fg=WHUAccent}
+\setbeamercolor{alerted text}{fg=whusakura}
+\setbeamercolor{frametitle}{fg=WHUAccent}
+\setbeamercolor{subsection in toc}{fg=WHUMuted}
+\setbeamercolor{section in head/foot}{fg=white,bg=WHUAccent}
+\ifdefstring{\whu@icon}{dark}{%
+  \setbeamercolor{section in head/foot}{fg=WHUAccent,bg=WHUPale}}{}
+\setbeamercolor{author in head/foot}{fg=WHUMuted,bg=white}
+\setbeamercolor{block title}{fg=WHUAccent,bg=WHUPale}
+\setbeamercolor{block body}{fg=WHUInk,bg=WHUPale}
+\setbeamercolor{block title example}{parent=block title}
+\setbeamercolor{block body example}{parent=block body}
+\setbeamercolor{bibliography entry author}{fg=WHUInk}
+\setbeamercolor{bibliography entry title}{fg=WHUAccent}
+\setbeamercolor{bibliography entry location}{fg=WHUMuted}
+\setbeamercolor{bibliography entry note}{fg=WHUMuted}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries,family=\heiti}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries,family=\rmfamily}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries,family=\heiti}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries,family=\rmfamily}
+\setbeamerfont{section in toc}{size=\large,series=\bfseries,family=\heiti}
+\setbeamerfont{subsection in toc}{size=\small,series=\mdseries,family=\rmfamily}
+\setbeamerfont{section in head/foot}{size=\scriptsize,family=\rmfamily}
+\setbeamerfont{author in head/foot}{size=\scriptsize,family=\rmfamily}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries,family=\heiti}
+\setbeamerfont{footnote}{size=\scriptsize}
 
-\providecommand{\drawprogressbarv}[7]{
-    % draw a vertical progressbar
-    % required parameter(s): #1 the color of progressbar
-    %                        #2 length of paper height (factor = 0.85/0.75)
-    %                        #3 total pages
-    %                        #4 start page of current section
-    %                        #5 end page of current section
-    %                        #6 current page
-    %                        #7 sakura type
+% 仅显示当前位置，长标题可通过 \section[短标题]{长标题} 缩写。
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=4.15mm,dp=1.85mm,leftskip=9mm,rightskip=9mm]{section in head/foot}%
+    \usebeamerfont{section in head/foot}%
+    \ifx\insertsectionhead\@empty
+      \insertshorttitle
+    \else
+      \insertsectionhead
+      \ifx\insertsubsectionhead\@empty\else
+        \quad\textbar\quad\insertsubsectionhead
+      \fi
+    \fi
+    \hfill\raisebox{-.95mm}{\includegraphics[height=4.2mm]{images/\whu@icon.pdf}}%
+  \end{beamercolorbox}}
+\setbeamertemplate{frametitle}{%
+  \vspace{1.5mm}%
+  \raggedright\usebeamerfont{frametitle}\insertframetitle\par
+  \ifx\insertframesubtitle\@empty\else
+    {\usebeamerfont{framesubtitle}\color{WHUMuted}\insertframesubtitle\par}%
+  \fi}
 
-    \draw[line width=0.2pt, color=#1] (0, 0) -- (0, -0.85#2);
-    \draw[line width=0.8pt, color=#1] (0, -0.05 * #2 - 0.75 / #3 * #2 * #4 + 0.375 / #3 * #2) -- (0, -0.05 * #2 - 0.75 / #3 * #2 * #5 + 0.375 / #3 * #2);
-    \begin{scope}[yshift=-0.05 * #2 - 0.75 / #3 * #2 * #6 + 0.375 / #3 * #2, scale=.05]
-        \drawflower{5}{#7}
-    \end{scope}
-}
+% 用帧号计算进度，避免 \pause 导致页码和进度不一致。
+\newcommand{\frameofframes}{/}
+\newcommand{\setframeofframes}[1]{\renewcommand{\frameofframes}{#1}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.8mm,dp=.8mm]{author in head/foot}%
+    \begin{tikzpicture}[baseline=0pt]
+      \pgfmathsetmacro{\whu@fraction}{min(1,\insertframenumber/max(1,\inserttotalframenumber))}
+      \coordinate (current) at ($(9mm,0)!\whu@fraction!(\paperwidth-9mm,0)$);
+      \draw[WHURule,line width=.35pt] (9mm,0) -- (\paperwidth-9mm,0);
+      \draw[ThemeColor,line width=.55pt] (9mm,0) -- (current);
+      \begin{scope}[shift={(current)},scale=.022]
+        \drawflower{5}{1}
+      \end{scope}
+      \pgfresetboundingbox
+      \path[use as bounding box] (0,-.8mm) rectangle (\paperwidth,.8mm);
+    \end{tikzpicture}%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.45mm,dp=1.25mm,leftskip=9mm,rightskip=9mm]{author in head/foot}%
+    \usebeamerfont{author in head/foot}%
+    \insertshortauthor\quad\insertshortinstitute\hfill
+    {\bfseries\color{WHUAccent}\insertframenumber}\,\frameofframes\,\inserttotalframenumber
+  \end{beamercolorbox}}
 
-\def\verticalpbartype{1} % 垂直方向 画粉色樱花
-\def\horizontalpbartype{2} % 水平方向 画白色樱花
-\setbeamersize{sidebar width right=1cm}
-\makeatletter
-\setbeamertemplate{sidebar right}
-{
-    \begin{tikzpicture}
-        % construct several paths to make room for the sakura
-        \path (-0.5cm, 0) -- ++ (0.5cm, 0); % make room for progressbar
-        \drawprogressbarv{ThemeColor}{\paperheight}{\insertdocumentendpage}{\insertsectionstartpage}{\insertsectionendpage}{\insertpagenumber}{\verticalpbartype}
-        \node[rounded corners, draw=ThemeColor, text width=4.5em, align=center, inner sep=2pt, text=ThemeColor50, anchor=east, opacity=.85] at (0.405, -0.85\paperheight-4.5) %rounded rectangle west arc=none
-        {\insertframenumber \,/\, \inserttotalframenumber};
-    \end{tikzpicture}
-}
-\makeatother
-%-----------------------
+\setbeamertemplate{title page}{%
+  \raggedright
+  \includegraphics[height=10mm]{images/dark.pdf}\par
+  \vskip 7mm
+  \begin{minipage}{.88\textwidth}
+    {\usebeamerfont{title}\color{WHUAccent}\inserttitle\par}
+    \ifx\insertsubtitle\@empty\else
+      \vskip 2mm{\usebeamerfont{subtitle}\color{WHUMuted}\insertsubtitle\par}
+    \fi
+  \end{minipage}\par
+  \vskip 2mm{\color{ThemeColor}\rule{13mm}{1.2pt}}\par
+  \vskip 3mm
+  {\usebeamerfont{author}\insertauthor\par}
+  \vskip 1mm
+  {\usebeamerfont{institute}\insertinstitute\par}
+  {\usebeamerfont{date}\color{WHUMuted}\insertdate\par}
+  \inserttitlegraphic}
+\renewcommand{\maketitle}{%
+  \ifbeamer@inframe\titlepage\else\frame[plain]{\titlepage}\fi}
+% 用自然高度的盒子约束 Beamer 的伸缩间距，避免小节被拆到另一栏。
+\providecommand{\whu@toccount}{0}
+\AtEndDocument{%
+  \immediate\write\@auxout{\string\gdef\string\whu@toccount{\the\beamer@tocsectionnumber}}}
+\newcommand{\inserttableofcontent}{%
+  \begingroup
+  \ifnum\whu@toccount<2 \beamer@whu@contentmuticolsfalse\fi
+  \ifbeamer@whu@contentmuticols
+    \edef\whu@split{\the\numexpr\whu@toccount/2\relax}%
+    \edef\whu@next{\the\numexpr\whu@split+1\relax}%
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.48\textwidth}
+        \tableofcontents[sections={1-\whu@split}]
+      \end{column}
+      \begin{column}{.48\textwidth}
+        \tableofcontents[sections={\whu@next-}]
+      \end{column}
+    \end{columns}
+  \else
+    \begin{minipage}{\linewidth}
+      \tableofcontents
+    \end{minipage}
+  \fi
+  \endgroup}
+\AtBeginSection[]{%
+  \begin{frame}[plain]\raggedright
+    {\color{ThemeColor}\Large\bfseries\thesection\par}
+    \vskip 1mm{\color{ThemeColor}\rule{13mm}{1.2pt}}\par
+    \vskip 3mm{\usebeamerfont{title}\color{WHUAccent}\insertsection\par}
+    \vskip 5mm{\color{WHUMuted}\insertshorttitle\par}
+  \end{frame}}
 
+% 定理沿用旧接口，两个参数依次是标题与引用标签。
+\tcbset{whu theorem/.style={
+  enhanced,sharp corners,boxrule=0pt,borderline west={1.2pt}{0pt}{ThemeColor},
+  coltitle=WHUAccent,colbacktitle=WHUPale,colback=WHUPale,coltext=WHUInk,
+  fonttitle=\bfseries\heiti,boxsep=1mm,left=2mm,right=2mm,top=0pt,bottom=.5mm}}
+\newtcbtheorem[number within=section]{defn}{定义}{whu theorem}{defn}
+\newtcbtheorem[number within=section]{theo}{定理}{whu theorem}{theo}
+\newtcbtheorem[number within=section]{coro}{推论}{whu theorem}{cor}
+\newtcbtheorem[number within=section]{exm}{例}{whu theorem}{eg}
 
-% 设置structure的四种调色板颜色
-\setbeamercolor{palette primary}{use=structure,fg=white,bg=structure.fg}
-\setbeamercolor{palette secondary}{use=structure,fg=white,bg=structure.fg!90!black}
-\setbeamercolor{palette tertiary}{use=structure,fg=white,bg=structure.fg!80!black}
-\setbeamercolor{palette quaternary}{fg=white,bg=structure.fg!80!black}
-%\setbeamercolor*{sidebar}{use=structure,bg=structure.fg}
-\setbeamercolor{titlelike}{parent=palette primary}
-
-\setbeamercolor{block title}{bg=ThemeColor,fg=white}
-\setbeamercolor*{block title example}{use={normal text,example text},bg=white,fg=ThemeColor}
-\setbeamercolor{fine separation line}{}
-\setbeamercolor{item projected}{fg=white}
-
-\setbeamercolor{separation line}{}
-\setbeamercolor{structure}{fg=ThemeColor}
-
-
-
-\mode
-<all>
+\lstdefinestyle{customc}{
+  language=C,basicstyle=\footnotesize\ttfamily,
+  keywordstyle=\bfseries\color{WHUAccent},commentstyle=\color{WHUMuted},
+  stringstyle=\color{whusakura},showstringspaces=false,
+  breaklines=true,columns=fullflexible,keepspaces=true,
+  numbers=left,numberstyle=\tiny\color{WHUMuted},xleftmargin=1.7em}
+\lstdefinestyle{customasm}{style=customc,language=[x86masm]Assembler}
+\lstset{style=customc}
+\newcommand{\includecode}[2][c]{\lstinputlisting[style=custom#1,caption={\texttt{\detokenize{#2}}}]{#2}}
+\endinput

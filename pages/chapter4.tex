@@ -1,35 +1,28 @@
-\section{一些样式}
-
-
-\subsection{定理块}
-
-\begin{frame}
-    % 定理环境需要两个必须参数 二者可以为空{} 第一个参数是定理块的名称 第二个参数用于引用
-    \begin{defn}{Definition}{}
-    Some definition\supercite{WHU-Beamer}.
+\section{定理与代码}
+\begin{frame}{定理与推论}
+    \begin{defn}{算术平均数}{mean}
+       对于 $n$ 个实数 $x_1,\ldots,x_n$，记 $\bar{x}=\frac{1}{n}\sum_{i=1}^n x_i$。
     \end{defn}
-    Here is some description.
-    \begin{theo}{Theorem}{}
-    Some Theorem.
+    \begin{theo}{柯西不等式}{cauchy}
+       对任意 $\symbf{x},\symbf{y}\in\mathbb{R}^n$，有
+       $|\symbf{x}^{\mathsf T}\symbf{y}|\leq\|\symbf{x}\|_2\,\|\symbf{y}\|_2$。
     \end{theo}
-    \begin{coro}{Collary}{}
-        Some Collary.
+    \begin{coro}{均值的上界}{bound}
+       令 $\symbf{y}=(1,\ldots,1)^{\mathsf T}$，可得
+       $|\bar{x}|\leq\sqrt{\frac{1}{n}\sum_{i=1}^n x_i^2}$。
     \end{coro}
-    
 \end{frame}
 
-
-\begin{frame}
-    % For multi-column typesetting of listings the listings package provides the multicols=n option, which in fact is a built-in interface to the multicol package.
-    \lstinputlisting[caption=Example,style=customc,multicols=2]{codes/hello.c}
+\begin{frame}{外部代码文件}
+    \lstinputlisting[caption={循环输出示例},style=customc,multicols=2]{codes/hello.c}
 \end{frame}
 
-
-\begin{frame}[fragile]{Title}
-    \begin{tcblisting}{colback=red!5!white,colframe=red!75!black}
-        This is a \LaTeX\ example which displays the text as source code
-        and in compiled form.
+\begin{frame}[fragile]{公式源码与排版结果}
+    \begin{tcblisting}{colback=WHUPale,colframe=WHURule,boxrule=.6pt,
+        listing options={language=TeX,numbers=none,basicstyle=\small\ttfamily}}
+\[
+  \int_0^1 x^n\,\mathrm{d}x = \frac{1}{n+1},
+  \qquad n \in \mathbb{N}.
+\]
     \end{tcblisting}
 \end{frame}
-
-
