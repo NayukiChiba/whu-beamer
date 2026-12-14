@@ -16,3 +16,6 @@
 *.fdb_latexmk
 *.bcf
 *.run.xml
+
+# Local LaTeX output
+/build/

@@ -1,0 +1,13 @@
+{
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk (XeLaTeX)", "tools": ["latexmk-xe"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-xe",
+      "command": "latexmk",
+      "args": ["-cd", "-xelatex", "%DOC%"]
+    }
+  ]
+}
