@@ -44,6 +44,7 @@
   {\usebibmacro{cite:dump}\bibclosebracket}
 
 
+\definecolor{academicblue}{HTML}{254C76}
 \definecolor{whucyan}{HTML}{00665F}
 
 \definecolor{whusakura}{HTML}{A3345A}
@@ -110,15 +111,41 @@
 
 % 主题选项。画布比例由文档类控制，兼容旧版 AspectRatio 参数。
 \newif\ifbeamer@whu@contentmuticols
+\newif\ifwhu@campus
+\DeclareOptionBeamer{Style}{\def\whu@style{#1}}
+\DeclareOptionBeamer{Logo}{\def\whu@logo{#1}}
 \DeclareOptionBeamer{ContentMuticols}{\csname beamer@whu@contentmuticols#1\endcsname}
-\DeclareOptionBeamer{ThemeColor}{\colorlet{ThemeColor}{#1}}
+\DeclareOptionBeamer{ThemeColor}{\def\whu@colorname{#1}}
 \DeclareOptionBeamer{IconColor}{\def\whu@icon{#1}}
 \DeclareOptionBeamer{AspectRatio}{\def\whu@requestedratio{#1}}
 \DeclareOptionBeamer{BlockDisplay}{\def\beamer@whu@BlockDisplay{#1}}
 \DeclareOptionBeamer{LanguageMode}{\def\beamer@whu@LanguageMode{#1}}
 \DeclareOptionBeamer{ColorDisplay}{\def\beamer@whu@ColorDisplay{#1}}
-\ExecuteOptionsBeamer{ContentMuticols=false,ThemeColor=whucyan,IconColor=light}
+% 旧稿未指定 Style 时保留原校园风。显式颜色选项优先于预设。
+\ExecuteOptionsBeamer{Style=whu,Logo=auto,ContentMuticols=false}
 \ProcessOptionsBeamer
+\ifdefstring{\whu@style}{whu}{%
+  \whu@campustrue
+  \providecommand{\whu@colorname}{whucyan}
+  \providecommand{\whu@icon}{light}
+}{%
+  \ifdefstring{\whu@style}{academic}{}{%
+    \PackageError{WHU-Beamer}{Unknown Style: \whu@style}{Use Style=academic or Style=whu.}}
+  \providecommand{\whu@colorname}{academicblue}
+  \providecommand{\whu@icon}{dark}
+}
+\colorlet{ThemeColor}{\whu@colorname}
+\let\whu@coverlogo\@empty
+\let\whu@headlogo\@empty
+\ifdefstring{\whu@logo}{auto}{%
+  \ifwhu@campus
+    \def\whu@coverlogo{images/dark.pdf}%
+    \def\whu@headlogo{images/\whu@icon.pdf}%
+  \fi
+}{%
+  \ifdefstring{\whu@logo}{none}{}{%
+    \let\whu@coverlogo\whu@logo
+    \let\whu@headlogo\whu@logo}}
 \@for\whu@percent:=10,20,30,40,50,60,70,80,90\do{%
   \colorlet{ThemeColor\whu@percent}{ThemeColor!\whu@percent!black}}
 \definecolor{WHUInk}{HTML}{192B36}
@@ -138,9 +165,11 @@
     \PackageWarning{WHU-Beamer}{AspectRatio ignored. Set aspectratio on the beamer class}
   \fi
 \fi
-\pgfdeclareimage[width=\paperwidth,height=\paperheight]{whu-cover}{images/background_cover_\whu@ratio.png}
-\setbeamertemplate{background}{%
-  \ifbeamer@plainframe\pgfuseimage{whu-cover}\fi}
+\ifwhu@campus
+  \pgfdeclareimage[width=\paperwidth,height=\paperheight]{whu-cover}{images/background_cover_\whu@ratio.png}
+  \setbeamertemplate{background}{%
+    \ifbeamer@plainframe\pgfuseimage{whu-cover}\fi}
+\fi
 \setbeamersize{text margin left=9mm,text margin right=9mm}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{bibliography item}[text]
@@ -208,7 +237,9 @@
         \quad\textbar\quad\insertsubsectionhead
       \fi
     \fi
-    \hfill\raisebox{-.95mm}{\includegraphics[height=4.2mm]{images/\whu@icon.pdf}}%
+    \ifx\whu@headlogo\@empty\else
+      \hfill\raisebox{-.95mm}{\includegraphics[width=.19\paperwidth,height=4.2mm,keepaspectratio]{\whu@headlogo}}%
+    \fi
   \end{beamercolorbox}}
 \setbeamertemplate{frametitle}{%
   \vspace{1.5mm}%
@@ -227,9 +258,11 @@
       \coordinate (current) at ($(9mm,0)!\whu@fraction!(\paperwidth-9mm,0)$);
       \draw[WHURule,line width=.35pt] (9mm,0) -- (\paperwidth-9mm,0);
       \draw[ThemeColor,line width=.55pt] (9mm,0) -- (current);
-      \begin{scope}[shift={(current)},scale=.022]
-        \drawflower{5}{1}
-      \end{scope}
+      \ifwhu@campus
+        \begin{scope}[shift={(current)},scale=.022]
+          \drawflower{5}{1}
+        \end{scope}
+      \fi
       \pgfresetboundingbox
       \path[use as bounding box] (0,-.8mm) rectangle (\paperwidth,.8mm);
     \end{tikzpicture}%
@@ -241,22 +274,30 @@
   \end{beamercolorbox}}
 
 \setbeamertemplate{title page}{%
-  \raggedright
-  \includegraphics[height=10mm]{images/dark.pdf}\par
-  \vskip 7mm
-  \begin{minipage}{.88\textwidth}
+  \vbox{}\vfill
+  \begingroup
+  \centering
+  \ifx\whu@coverlogo\@empty\else
+    \includegraphics[width=.4\paperwidth,height=10mm,keepaspectratio]{\whu@coverlogo}\par
+    \vskip 5mm
+  \fi
+  \begin{minipage}{.94\textwidth}
+    \centering
     {\usebeamerfont{title}\color{WHUAccent}\inserttitle\par}
     \ifx\insertsubtitle\@empty\else
-      \vskip 2mm{\usebeamerfont{subtitle}\color{WHUMuted}\insertsubtitle\par}
+      \vskip 2.5mm{\usebeamerfont{subtitle}\color{WHUMuted}\insertsubtitle\par}
     \fi
   \end{minipage}\par
-  \vskip 2mm{\color{ThemeColor}\rule{13mm}{1.2pt}}\par
-  \vskip 3mm
+  \vskip 3mm{\color{ThemeColor}\rule{22mm}{1pt}}\par
+  \vskip 5mm
   {\usebeamerfont{author}\insertauthor\par}
-  \vskip 1mm
+  \vskip 1.5mm
   {\usebeamerfont{institute}\insertinstitute\par}
+  \vskip 2mm
   {\usebeamerfont{date}\color{WHUMuted}\insertdate\par}
-  \inserttitlegraphic}
+  \inserttitlegraphic\par
+  \endgroup
+  \vfill}
 \renewcommand{\maketitle}{%
   \ifbeamer@inframe\titlepage\else\frame[plain]{\titlepage}\fi}
 % 用自然高度的盒子约束 Beamer 的伸缩间距，避免小节被拆到另一栏。
@@ -301,12 +342,19 @@
 \newtcbtheorem[number within=section]{coro}{推论}{whu theorem}{cor}
 \newtcbtheorem[number within=section]{exm}{例}{whu theorem}{eg}
 
-\lstdefinestyle{customc}{
-  language=C,basicstyle=\footnotesize\ttfamily,
-  keywordstyle=\bfseries\color{WHUAccent},commentstyle=\color{WHUMuted},
-  stringstyle=\color{whusakura},showstringspaces=false,
-  breaklines=true,columns=fullflexible,keepspaces=true,
-  numbers=left,numberstyle=\tiny\color{WHUMuted},xleftmargin=1.7em}
+\definecolor{CodeBackground}{HTML}{F6F8FA}
+\definecolor{CodeBorder}{HTML}{D8DEE5}
+\definecolor{CodeKeyword}{HTML}{7442A0}
+\definecolor{CodeString}{HTML}{075A65}
+\lstdefinestyle{markdown}{
+  basicstyle=\footnotesize\ttfamily\color{WHUInk},
+  keywordstyle=\bfseries\color{CodeKeyword},commentstyle=\color{WHUMuted},
+  stringstyle=\color{CodeString},showstringspaces=false,
+  backgroundcolor=\color{CodeBackground},rulecolor=\color{CodeBorder},
+  frame=single,framerule=.35pt,framesep=2mm,
+  xleftmargin=2.2mm,xrightmargin=2.2mm,aboveskip=3mm,belowskip=3mm,
+  breaklines=true,columns=fullflexible,keepspaces=true,tabsize=4,numbers=none}
+\lstdefinestyle{customc}{style=markdown,language=C}
 \lstdefinestyle{customasm}{style=customc,language=[x86masm]Assembler}
 \lstset{style=customc}
 \newcommand{\includecode}[2][c]{\lstinputlisting[style=custom#1,caption={\texttt{\detokenize{#2}}}]{#2}}

@@ -1,10 +1,14 @@
 \documentclass[aspectratio=1610]{beamer} % 16:9 改为 169
-\usepackage[ContentMuticols=false,ThemeColor=whucyan,IconColor=light]{WHU-Beamer}
+\usepackage[
+  Style=academic,         % academic 通用学术风，whu 武大校园风
+  Logo=auto,              % auto 跟随风格，none 隐藏，或填 images/logo.pdf
+  ContentMuticols=false   % true 使用双栏目录
+]{WHU-Beamer}
 
-\title[武汉大学学术汇报模板]{武汉大学学术汇报模板}
+\title[学术汇报]{学术汇报模板}
 \subtitle{使用 Beamer 排版公式、图表与参考文献}
 \author{张三}
-\institute{武汉大学计算机学院}
+\institute{计算机科学系}
 \date{\today}
 
 \newcommand{\cmd}[1]{\texttt{\color{WHUAccent}\textbackslash#1}}

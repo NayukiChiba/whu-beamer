@@ -1,19 +1,10 @@
 #include <stdio.h>
-#define N 10
-/* Block
-    * comment */
 
-int main()
+int main(void)
 {
-    int i;
-
-    // Line comment.
-    puts("Hello world!");
-    
-    for (i = 0; i < N; i++)
-    {
-        puts("LaTeX is also great for programmers!");
+    // Print one line for each iteration.
+    for (int i = 1; i <= 3; ++i) {
+        printf("Hello, Beamer! (%d)\n", i);
     }
-
     return 0;
 }

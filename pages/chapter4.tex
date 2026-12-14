@@ -14,15 +14,19 @@
 \end{frame}
 
 \begin{frame}{外部代码文件}
-    \lstinputlisting[caption={循环输出示例},style=customc,multicols=2]{codes/hello.c}
+    \framesubtitle{\texttt{codes/hello.c}}
+    \lstinputlisting[style=customc]{codes/hello.c}
 \end{frame}
 
 \begin{frame}[fragile]{公式源码与排版结果}
-    \begin{tcblisting}{colback=WHUPale,colframe=WHURule,boxrule=.6pt,
-        listing options={language=TeX,numbers=none,basicstyle=\small\ttfamily}}
+\begin{lstlisting}[language=TeX]
 \[
   \int_0^1 x^n\,\mathrm{d}x = \frac{1}{n+1},
   \qquad n \in \mathbb{N}.
 \]
-    \end{tcblisting}
+\end{lstlisting}
+    \[
+      \int_0^1 x^n\,\mathrm{d}x = \frac{1}{n+1},
+      \qquad n \in \mathbb{N}.
+    \]
 \end{frame}
