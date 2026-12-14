@@ -13,6 +13,16 @@
   Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
   ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
 \setmathfont{texgyretermes-math.otf}
+% 仅设置代码及 \texttt 的西文等宽字体，保留数学字体与中文设置。
+\IfFontExistsTF{Menlo}{%
+  \setmonofont{Menlo}[Scale=.96]
+}{%
+  \IfFontExistsTF{SourceCodePro-Regular.otf}{%
+    \setmonofont{SourceCodePro}[
+      Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+      ItalicFont=*-RegularIt,BoldItalicFont=*-BoldIt,Scale=.96]
+  }{}% 精简环境保留 LaTeX 默认等宽字体
+}
 
 \RequirePackage{algorithm,algorithmic}
 \RequirePackage{multicol,multirow,booktabs}

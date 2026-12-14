@@ -231,6 +231,10 @@ sudo /Library/TeX/texbin/tlmgr install fandol tex-gyre tex-gyre-math unicode-mat
 
 ### 代码与算法
 
+代码块、行内 `\texttt` 和文件名优先使用 macOS 的 Menlo。找不到 Menlo 时，主题会尝试 TeX Live 的 Source Code Pro，再回退到 LaTeX 默认等宽字体。可运行 `kpsewhich SourceCodePro-Regular.otf` 检查第二种字体。项目无需下载或提交字体文件。
+
+要指定其他等宽字体，取消 `slide.tex` 顶部 `\setmonofont{Menlo}[Scale=.96]` 的注释，把 `Menlo` 换成已安装的字体族名。`Scale` 控制相对字号，切换后检查最长的一行和左右分栏。显式指定字体会覆盖自动选择。
+
 ```latex
 \begin{frame}[fragile]{计算平方}
 \begin{lstlisting}[language=Python]

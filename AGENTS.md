@@ -19,6 +19,7 @@
 - 保持宋体正文、黑体标题、TeX Gyre Termes、Termes Math 与论文示例一致。保留 `serif`、`professionalfonts`、`no-math` 和 `unicode-math` 的 `bold-style=ISO`。普通页眉约 6 mm，页脚含进度条约 5.3 mm。长文字优先提供短题目、短单位和短章节名。
 - `\section` 自动生成过渡页，`\section*` 不参与编号目录。目录的 `\inserttocsectionnumber` 与 `\inserttocsubsectionnumber` 形成 1、2、2.1 这样的层级。`\inserttableofcontent` 依赖 `.toc` 和 `.aux` 的 `\whu@toccount`。保留选项拼写 `ContentMuticols`，双栏按章切分，不能拆散小节。
 - `defn`、`theo`、`coro`、`exm` 接收标题和标签后缀。代码帧中含逐字内容时用 `[fragile]`。`markdown` 控制底色、间距和语法高亮，`customc`、`customasm` 复用它。同步检查内嵌和外部代码。
+- 代码与行内 `\texttt` 的等宽字体按 Menlo、Source Code Pro、默认等宽字体的顺序选择。用户可以在 `slide.tex` 内用 `\setmonofont` 覆盖。更改时检查第 10、14、19 页的命令、混排代码和缩进。
 - macOS 通过 `scripts/biber-macos.sh` 正常调用 Biber。遇到特定 lipo 报错才在 `build/` 提取临时原生副本。其他报错需按原始原因诊断。
 
 ## 构建和交付
