@@ -17,5 +17,6 @@
 *.bcf
 *.run.xml
 
-# Local LaTeX output
-/build/
+# Publish only the reviewed PDF previews.
+/build/*
+!/build/slide.pdf
